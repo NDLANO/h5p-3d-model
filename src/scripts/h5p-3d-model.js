@@ -53,7 +53,9 @@ export default class ThreeDModel extends H5P.EventDispatcher {
     // Retrieve true local source
     const element = document.createElement('div');
     H5P.setSource(
-      element, { path: this.params.model?.file?.path ?? '' }, this.contentId
+      element,
+      { path: this.params.model?.file?.path ?? '' },
+      this.contentId
     );
 
     // Optional poster
@@ -67,7 +69,9 @@ export default class ThreeDModel extends H5P.EventDispatcher {
         this.trigger('resize');
       });
       H5P.setSource(
-        poster, { path: this.params.visuals.poster.path }, this.contentId
+        poster,
+        { path: this.params.visuals.poster.path },
+        this.contentId
       );
     }
 
@@ -118,7 +122,8 @@ export default class ThreeDModel extends H5P.EventDispatcher {
 
       this.container.classList.add('has-background-image');
       this.container.style.setProperty(
-        '--h5p-3d-model-background-image', `url(${backgroundImage.src})`
+        '--h5p-3d-model-background-image',
+        `url(${backgroundImage.src})`
       );
     }
     else if (
@@ -133,7 +138,8 @@ export default class ThreeDModel extends H5P.EventDispatcher {
 
       if (this.container.classList.contains('h5p-standalone') && h5pContent) {
         h5pContent.style.setProperty(
-          '--h5p-3d-model-background-color', this.params.visuals.backgroundColor
+          '--h5p-3d-model-background-color',
+          this.params.visuals.backgroundColor
         );
 
         h5pContent.style.backgroundColor =
@@ -141,7 +147,8 @@ export default class ThreeDModel extends H5P.EventDispatcher {
       }
       else {
         this.container.style.setProperty(
-          '--h5p-3d-model-background-color', this.params.visuals.backgroundColor
+          '--h5p-3d-model-background-color',
+          this.params.visuals.backgroundColor
         );
       }
 
@@ -158,7 +165,8 @@ export default class ThreeDModel extends H5P.EventDispatcher {
     this.buttonPlay.classList.add('h5p-3d-model-button-play');
     this.buttonPlay.classList.add('display-none');
     this.buttonPlay.setAttribute(
-      'aria-label', this.dictionary.get('a11y.buttonPlay')
+      'aria-label',
+      this.dictionary.get('a11y.buttonPlay')
     );
     this.buttonPlay.addEventListener('click', () => {
       this.model.togglePlay();
@@ -171,7 +179,8 @@ export default class ThreeDModel extends H5P.EventDispatcher {
       this.buttonFullscreen.classList.add('h5p-3d-model-button');
       this.buttonFullscreen.classList.add('h5p-3d-model-button-fullscreen');
       this.buttonFullscreen.setAttribute(
-        'aria-label', this.dictionary.get('a11y.buttonFullscreenEnter')
+        'aria-label',
+        this.dictionary.get('a11y.buttonFullscreenEnter')
       );
       this.buttonFullscreen.addEventListener('click', () => {
         this.handleFullscreenClicked();
@@ -180,14 +189,16 @@ export default class ThreeDModel extends H5P.EventDispatcher {
 
       this.on('enterFullScreen', () => {
         this.buttonFullscreen.setAttribute(
-          'aria-label', this.dictionary.get('a11y.buttonFullscreenExit')
+          'aria-label',
+          this.dictionary.get('a11y.buttonFullscreenExit')
         );
         this.model.setMaxSize();
       });
 
       this.on('exitFullScreen', () => {
         this.buttonFullscreen.setAttribute(
-          'aria-label', this.dictionary.get('a11y.buttonFullscreenEnter')
+          'aria-label',
+          this.dictionary.get('a11y.buttonFullscreenEnter')
         );
         this.model.setMaxSize(this.params.size);
       });
@@ -242,12 +253,14 @@ export default class ThreeDModel extends H5P.EventDispatcher {
 
     if (isPlaying) {
       this.buttonPlay.setAttribute(
-        'aria-label', this.dictionary.get('a11y.buttonPause')
+        'aria-label',
+        this.dictionary.get('a11y.buttonPause')
       );
     }
     else {
       this.buttonPlay.setAttribute(
-        'aria-label', this.dictionary.get('a11y.buttonPlay')
+        'aria-label',
+        this.dictionary.get('a11y.buttonPlay')
       );
     }
   }
